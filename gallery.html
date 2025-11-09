@@ -1,0 +1,3694 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری نمونه کارها | Naroon</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // Apply theme immediately to prevent flash of light mode
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+                document.body.classList.add('dark-mode');
+            }
+        })();
+        
+        // Listen for theme changes from other tabs/windows
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'theme') {
+                const theme = e.newValue || 'light';
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.documentElement.classList.remove('dark-mode');
+                    document.body.classList.remove('dark-mode');
+                }
+                // Update theme toggle icon if exists
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    const icon = themeToggle.querySelector('i');
+                    if (icon) {
+                        if (theme === 'dark') {
+                            icon.classList.remove('fa-moon');
+                            icon.classList.add('fa-sun');
+                        } else {
+                            icon.classList.remove('fa-sun');
+                            icon.classList.add('fa-moon');
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Listen for theme changes via BroadcastChannel (when script.js loads)
+        if (typeof BroadcastChannel !== 'undefined') {
+            const themeChannel = new BroadcastChannel('theme-channel');
+            themeChannel.addEventListener('message', (e) => {
+                if (e.data && e.data.type === 'theme-change') {
+                    const theme = e.data.theme;
+                    if (theme === 'dark') {
+                        document.documentElement.classList.add('dark-mode');
+                        document.body.classList.add('dark-mode');
+                    } else {
+                        document.documentElement.classList.remove('dark-mode');
+                        document.body.classList.remove('dark-mode');
+                    }
+                    // Update theme toggle icon if exists
+                    const themeToggle = document.getElementById('themeToggle');
+                    if (themeToggle) {
+                        const icon = themeToggle.querySelector('i');
+                        if (icon) {
+                            if (theme === 'dark') {
+                                icon.classList.remove('fa-moon');
+                                icon.classList.add('fa-sun');
+                            } else {
+                                icon.classList.remove('fa-sun');
+                                icon.classList.add('fa-moon');
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <style>
+        .category-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+        .category-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .category-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        .back-button:hover {
+            background: #f3f4f6;
+            transform: translateX(-5px);
+        }
+        .category-gallery {
+            padding: 4rem 0;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+        }
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+        .category-gallery {
+            background: #f8fafc;
+        }
+        body.dark-mode .category-gallery {
+            background: linear-gradient(180deg, #0a0f1a 0%, #0f172a 100%);
+        }
+        
+        body.dark-mode .empty-state {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(51, 65, 85, 0.3);
+            border-radius: 15px;
+        }
+        
+        /* Category Header Dark Mode Styles */
+        body.dark-mode .category-header h1 {
+            color: #e2e8f0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        body.dark-mode .category-header p {
+            color: rgba(226, 232, 240, 0.9);
+        }
+        
+        /* Button in category header dark mode */
+        body.dark-mode .category-header .btn-secondary {
+            background: rgba(30, 41, 59, 0.8) !important;
+            color: #60a5fa !important;
+            border: 2px solid rgba(96, 165, 250, 0.5) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .category-header .btn-secondary:hover {
+            background: rgba(96, 165, 250, 0.2) !important;
+            border-color: #60a5fa !important;
+            color: #93c5fd !important;
+            box-shadow: 0 4px 20px rgba(96, 165, 250, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Grid Dark Mode */
+        body.dark-mode .category-gallery .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Container in category gallery */
+        body.dark-mode .category-gallery .container {
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-sign"></i> Naroon</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">خانه</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">خدمات</a>
+                </li>
+                <li class="nav-item">
+                    <a href="gallery.html" class="nav-link">گالری</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">درباره ما</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">تماس با ما</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="search" id="searchInput" class="search-input" placeholder="جستجو...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="category-header" id="categoryHeader">
+        <div class="container">
+            <a href="index.html#services" class="back-button">
+                <i class="fas fa-arrow-right"></i>
+                بازگشت به خدمات
+            </a>
+            <h1 id="categoryTitle">گالری نمونه کارها</h1>
+            <p id="categoryDescription">نمونه‌هایی از پروژه‌های موفق ما</p>
+            <div style="margin-top: 2rem;">
+                <a href="gallery.html" class="btn btn-secondary" id="viewAllBtn">
+                    مشاهده همه نمونه کارها
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Gallery -->
+    <section class="category-gallery">
+        <div class="container">
+            <div class="gallery-grid" id="categoryGallery">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-images"></i>
+                <h3>هنوز نمونه کاری برای این دسته اضافه نشده است</h3>
+                <p>به زودی نمونه کارهای جدید اضافه خواهد شد</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <span class="lightbox-prev" id="lightboxPrev">
+            <i class="fas fa-chevron-right"></i>
+        </span>
+        <span class="lightbox-next" id="lightboxNext">
+            <i class="fas fa-chevron-left"></i>
+        </span>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImage">
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxCounter"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Naroon</h3>
+                    <p>طراحی و ساخت انواع تابلوهای تبلیغاتی با بالاترین کیفیت و بهترین قیمت</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>لینک‌های سریع</h4>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="index.html#services">خدمات</a></li>
+                        <li><a href="gallery.html">گالری</a></li>
+                        <li><a href="index.html#about">درباره ما</a></li>
+                        <li><a href="index.html#contact">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="gallery.html?category=channel-letters">حروف چنلیوم</a></li>
+                        <li><a href="gallery.html?category=plastic-letters">حروف پلاستیک</a></li>
+                        <li><a href="gallery.html?category=steel-letters">حروف استیل</a></li>
+                        <li><a href="gallery.html?category=metal-letters">حروف فلزی</a></li>
+                        <li><a href="gallery.html?category=neon-plex">تابلو نئون پلکسی</a></li>
+                        <li><a href="gallery.html?category=led">تابلوی LED</a></li>
+                        <li><a href="gallery.html?category=lightbox">لایت باکس و باکس</a></li>
+                        <li><a href="gallery.html?category=exhibition">کارهای نمایشگاهی</a></li>
+                        <li><a href="gallery.html?category=polygon-3d">سازه های پلیگان /پارامتریک/ژئومتریک</a></li>
+                        <li><a href="gallery.html?category=european">تابلو اروپایی</a></li>
+                        <li><a href="gallery.html?category=led-display">تلویزیون شهری و تابلو روان</a></li>
+                        <li><a href="gallery.html?category=traffic-signs">تابلوهای ترافیکی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تماس با ما</h4>
+                    <ul>
+                        <li><i class="fas fa-mobile-alt"></i> 09109481229</li>
+                        <li><i class="fas fa-user"></i> میرزایی</li>
+                        <li><i class="fas fa-envelope"></i> info@naroon.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> کرج، مهرشهر، بلوار امام خمینی، خیابان شهید نیکوکار، انتهای کوچه باقری</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۳ Naroon. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery Data - loaded directly in this file
+        var galleryData = [
+            // Channel Letters (حروف چنلیوم)
+            {
+                id: 1,
+                title: "حروف چنلیوم - پروژه 1",
+                category: "channel-letters",
+                image: "images/channel-letters/20201223_085500.jpg"
+            },
+            {
+                id: 2,
+                title: "حروف چنلیوم - پروژه 2",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20211202-WA0072.jpg"
+            },
+            {
+                id: 3,
+                title: "حروف چنلیوم - پروژه 3",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20211101-WA0040.jpg"
+            },
+            {
+                id: 4,
+                title: "حروف چنلیوم - پروژه 4",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20211030-WA0045.jpg"
+            },
+            {
+                id: 5,
+                title: "حروف چنلیوم - پروژه 5",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20211101-WA0039.jpg"
+            },
+            {
+                id: 6,
+                title: "حروف چنلیوم - پروژه 6",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20211011-WA0032.jpg"
+            },
+            {
+                id: 7,
+                title: "حروف چنلیوم - پروژه 7",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20210918-WA0009.jpg"
+            },
+            {
+                id: 8,
+                title: "حروف چنلیوم - پروژه 8",
+                category: "channel-letters",
+                image: "images/channel-letters/20201230_142001.jpg"
+            },
+            {
+                id: 9,
+                title: "حروف چنلیوم - پروژه 9",
+                category: "channel-letters",
+                image: "images/channel-letters/IMG-20210608-WA0009.jpg"
+            },
+            {
+                id: 10,
+                title: "حروف چنلیوم - پروژه 10",
+                category: "channel-letters",
+                image: "images/channel-letters/20211005_193205.jpg"
+            },
+            {
+                id: 11,
+                title: "حروف چنلیوم - پروژه 11",
+                category: "channel-letters",
+                image: "images/channel-letters/20211005_192957.jpg"
+            },
+            {
+                id: 12,
+                title: "حروف چنلیوم - پروژه 12",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_84_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 13,
+                title: "حروف چنلیوم - پروژه 13",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_83_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 14,
+                title: "حروف چنلیوم - پروژه 14",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_81_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 15,
+                title: "حروف چنلیوم - پروژه 15",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_80_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 16,
+                title: "حروف چنلیوم - پروژه 16",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_77_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 17,
+                title: "حروف چنلیوم - پروژه 17",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_76_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 18,
+                title: "حروف چنلیوم - پروژه 18",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_71_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 19,
+                title: "حروف چنلیوم - پروژه 19",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_70_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 20,
+                title: "حروف چنلیوم - پروژه 20",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_69_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 21,
+                title: "حروف چنلیوم - پروژه 21",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_64_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 22,
+                title: "حروف چنلیوم - پروژه 22",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_63_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 23,
+                title: "حروف چنلیوم - پروژه 23",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_58_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 24,
+                title: "حروف چنلیوم - پروژه 24",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_57_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 25,
+                title: "حروف چنلیوم - پروژه 25",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_56_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 26,
+                title: "حروف چنلیوم - پروژه 26",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_52_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 27,
+                title: "حروف چنلیوم - پروژه 27",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_37_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 28,
+                title: "حروف چنلیوم - پروژه 28",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_36_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 29,
+                title: "حروف چنلیوم - پروژه 29",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_19_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 30,
+                title: "حروف چنلیوم - پروژه 30",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_92_2025-01-10_15-27-41 (1).jpg"
+            },
+            {
+                id: 31,
+                title: "حروف چنلیوم - پروژه 31",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_98_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 32,
+                title: "حروف چنلیوم - پروژه 32",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_31_2025-01-10_15-25-04 (1).jpg"
+            },
+            {
+                id: 33,
+                title: "حروف چنلیوم - پروژه 33",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_26_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 34,
+                title: "حروف چنلیوم - پروژه 34",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_87_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 35,
+                title: "حروف چنلیوم - پروژه 35",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_62_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 36,
+                title: "حروف چنلیوم - پروژه 36",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_2025-01-11_00-17-58.jpg"
+            },
+            {
+                id: 37,
+                title: "حروف چنلیوم - پروژه 37",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_2025-01-11_00-17-45.jpg"
+            },
+            {
+                id: 38,
+                title: "حروف چنلیوم - پروژه 38",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_8_2025-01-10_17-12-29.jpg"
+            },
+            {
+                id: 39,
+                title: "حروف چنلیوم - پروژه 39",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_1_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 40,
+                title: "حروف چنلیوم - پروژه 40",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_95_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 41,
+                title: "حروف چنلیوم - پروژه 41",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_93_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 42,
+                title: "حروف چنلیوم - پروژه 42",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_92_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 43,
+                title: "حروف چنلیوم - پروژه 43",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_88_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 44,
+                title: "حروف چنلیوم - پروژه 44",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_6_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 45,
+                title: "حروف چنلیوم - پروژه 45",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_66_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 46,
+                title: "حروف چنلیوم - پروژه 46",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_5_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 47,
+                title: "حروف چنلیوم - پروژه 47",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_58_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 48,
+                title: "حروف چنلیوم - پروژه 48",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_56_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 49,
+                title: "حروف چنلیوم - پروژه 49",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_53_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 50,
+                title: "حروف چنلیوم - پروژه 50",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_2_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 51,
+                title: "حروف چنلیوم - پروژه 51",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_24_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 52,
+                title: "حروف چنلیوم - پروژه 52",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_1_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 53,
+                title: "حروف چنلیوم - پروژه 53",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_100_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 54,
+                title: "حروف چنلیوم - پروژه 54",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_9_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 55,
+                title: "حروف چنلیوم - پروژه 55",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_99_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 56,
+                title: "حروف چنلیوم - پروژه 56",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_93_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 57,
+                title: "حروف چنلیوم - پروژه 57",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_91_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 58,
+                title: "حروف چنلیوم - پروژه 58",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_90_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 59,
+                title: "حروف چنلیوم - پروژه 59",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_85_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 60,
+                title: "حروف چنلیوم - پروژه 60",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_83_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 61,
+                title: "حروف چنلیوم - پروژه 61",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_71_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 62,
+                title: "حروف چنلیوم - پروژه 62",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_64_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 63,
+                title: "حروف چنلیوم - پروژه 63",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_61_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 64,
+                title: "حروف چنلیوم - پروژه 64",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_60_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 65,
+                title: "حروف چنلیوم - پروژه 65",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_59_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 66,
+                title: "حروف چنلیوم - پروژه 66",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_58_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 67,
+                title: "حروف چنلیوم - پروژه 67",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_57_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 68,
+                title: "حروف چنلیوم - پروژه 68",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_55_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 69,
+                title: "حروف چنلیوم - پروژه 69",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_53_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 70,
+                title: "حروف چنلیوم - پروژه 70",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_51_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 71,
+                title: "حروف چنلیوم - پروژه 71",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_50_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 72,
+                title: "حروف چنلیوم - پروژه 72",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_49_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 73,
+                title: "حروف چنلیوم - پروژه 73",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_41_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 74,
+                title: "حروف چنلیوم - پروژه 74",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_40_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 75,
+                title: "حروف چنلیوم - پروژه 75",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_37_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 76,
+                title: "حروف چنلیوم - پروژه 76",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_36_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 77,
+                title: "حروف چنلیوم - پروژه 77",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_29_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 78,
+                title: "حروف چنلیوم - پروژه 78",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_28_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 79,
+                title: "حروف چنلیوم - پروژه 79",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_23_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 80,
+                title: "حروف چنلیوم - پروژه 80",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_1_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 81,
+                title: "حروف چنلیوم - پروژه 81",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_14_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 82,
+                title: "حروف چنلیوم - پروژه 82",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_100_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 83,
+                title: "حروف چنلیوم - پروژه 83",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_95_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 84,
+                title: "حروف چنلیوم - پروژه 84",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_94_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 85,
+                title: "حروف چنلیوم - پروژه 85",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_90_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 86,
+                title: "حروف چنلیوم - پروژه 86",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_88_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 87,
+                title: "حروف چنلیوم - پروژه 87",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_85_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 88,
+                title: "حروف چنلیوم - پروژه 88",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_84_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 89,
+                title: "حروف چنلیوم - پروژه 89",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_83_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 90,
+                title: "حروف چنلیوم - پروژه 90",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_81_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 91,
+                title: "حروف چنلیوم - پروژه 91",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_80_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 92,
+                title: "حروف چنلیوم - پروژه 92",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_7_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 93,
+                title: "حروف چنلیوم - پروژه 93",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_79_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 94,
+                title: "حروف چنلیوم - پروژه 94",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_78_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 95,
+                title: "حروف چنلیوم - پروژه 95",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_76_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 96,
+                title: "حروف چنلیوم - پروژه 96",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_74_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 97,
+                title: "حروف چنلیوم - پروژه 97",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_73_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 98,
+                title: "حروف چنلیوم - پروژه 98",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_72_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 99,
+                title: "حروف چنلیوم - پروژه 99",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_69_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 100,
+                title: "حروف چنلیوم - پروژه 100",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_67_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 101,
+                title: "حروف چنلیوم - پروژه 101",
+                category: "channel-letters",
+                image: "images/channel-letters/20220811_172703.jpg"
+            },
+            {
+                id: 102,
+                title: "حروف چنلیوم - پروژه 102",
+                category: "channel-letters",
+                image: "images/channel-letters/20220811_193655.jpg"
+            },
+            {
+                id: 103,
+                title: "حروف چنلیوم - پروژه 103",
+                category: "channel-letters",
+                image: "images/channel-letters/20220811_200631.jpg"
+            },
+            {
+                id: 104,
+                title: "حروف چنلیوم - پروژه 104",
+                category: "channel-letters",
+                image: "images/channel-letters/20220816_214138.jpg"
+            },
+            {
+                id: 105,
+                title: "حروف چنلیوم - پروژه 105",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_10_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 106,
+                title: "حروف چنلیوم - پروژه 106",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_10_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 107,
+                title: "حروف چنلیوم - پروژه 107",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_15_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 108,
+                title: "حروف چنلیوم - پروژه 108",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_16_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 109,
+                title: "حروف چنلیوم - پروژه 109",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_16_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 110,
+                title: "حروف چنلیوم - پروژه 110",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_17_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 111,
+                title: "حروف چنلیوم - پروژه 111",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_18_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 112,
+                title: "حروف چنلیوم - پروژه 112",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_18_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 113,
+                title: "حروف چنلیوم - پروژه 113",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_19_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 114,
+                title: "حروف چنلیوم - پروژه 114",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_22_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 115,
+                title: "حروف چنلیوم - پروژه 115",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_22_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 116,
+                title: "حروف چنلیوم - پروژه 116",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_23_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 117,
+                title: "حروف چنلیوم - پروژه 117",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_23_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 118,
+                title: "حروف چنلیوم - پروژه 118",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_25_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 119,
+                title: "حروف چنلیوم - پروژه 119",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_29_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 120,
+                title: "حروف چنلیوم - پروژه 120",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_3_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 121,
+                title: "حروف چنلیوم - پروژه 121",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_3_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 122,
+                title: "حروف چنلیوم - پروژه 122",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_30_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 123,
+                title: "حروف چنلیوم - پروژه 123",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_30_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 124,
+                title: "حروف چنلیوم - پروژه 124",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_31_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 125,
+                title: "حروف چنلیوم - پروژه 125",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_31_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 126,
+                title: "حروف چنلیوم - پروژه 126",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_33_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 127,
+                title: "حروف چنلیوم - پروژه 127",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_35_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 128,
+                title: "حروف چنلیوم - پروژه 128",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_36_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 129,
+                title: "حروف چنلیوم - پروژه 129",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_39_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 130,
+                title: "حروف چنلیوم - پروژه 130",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_4_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 131,
+                title: "حروف چنلیوم - پروژه 131",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_40_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 132,
+                title: "حروف چنلیوم - پروژه 132",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_40_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 133,
+                title: "حروف چنلیوم - پروژه 133",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_41_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 134,
+                title: "حروف چنلیوم - پروژه 134",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_42_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 135,
+                title: "حروف چنلیوم - پروژه 135",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_43_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 136,
+                title: "حروف چنلیوم - پروژه 136",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_44_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 137,
+                title: "حروف چنلیوم - پروژه 137",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_45_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 138,
+                title: "حروف چنلیوم - پروژه 138",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_45_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 139,
+                title: "حروف چنلیوم - پروژه 139",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_46_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 140,
+                title: "حروف چنلیوم - پروژه 140",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_47_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 141,
+                title: "حروف چنلیوم - پروژه 141",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_51_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 142,
+                title: "حروف چنلیوم - پروژه 142",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_51_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 143,
+                title: "حروف چنلیوم - پروژه 143",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_53_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 144,
+                title: "حروف چنلیوم - پروژه 144",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_54_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 145,
+                title: "حروف چنلیوم - پروژه 145",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_56_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 146,
+                title: "حروف چنلیوم - پروژه 146",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_58_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 147,
+                title: "حروف چنلیوم - پروژه 147",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_59_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 148,
+                title: "حروف چنلیوم - پروژه 148",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_59_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 149,
+                title: "حروف چنلیوم - پروژه 149",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_60_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 150,
+                title: "حروف چنلیوم - پروژه 150",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_60_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 151,
+                title: "حروف چنلیوم - پروژه 151",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_61_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 152,
+                title: "حروف چنلیوم - پروژه 152",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_62_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 153,
+                title: "حروف چنلیوم - پروژه 153",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_63_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 154,
+                title: "حروف چنلیوم - پروژه 154",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_63_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 155,
+                title: "حروف چنلیوم - پروژه 155",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_64_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 156,
+                title: "حروف چنلیوم - پروژه 156",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_65_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 157,
+                title: "حروف چنلیوم - پروژه 157",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_65_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 158,
+                title: "حروف چنلیوم - پروژه 158",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_66_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 159,
+                title: "حروف چنلیوم - پروژه 159",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_71_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 160,
+                title: "حروف چنلیوم - پروژه 160",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_72_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 161,
+                title: "حروف چنلیوم - پروژه 161",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_73_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 162,
+                title: "حروف چنلیوم - پروژه 162",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_75_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 163,
+                title: "حروف چنلیوم - پروژه 163",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_76_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 164,
+                title: "حروف چنلیوم - پروژه 164",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_85_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 165,
+                title: "حروف چنلیوم - پروژه 165",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_86_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 166,
+                title: "حروف چنلیوم - پروژه 166",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_90_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 167,
+                title: "حروف چنلیوم - پروژه 167",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_58_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 168,
+                title: "حروف چنلیوم - پروژه 168",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_53_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 169,
+                title: "حروف چنلیوم - پروژه 169",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_24_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 170,
+                title: "حروف چنلیوم - پروژه 170",
+                category: "channel-letters",
+                image: "images/channel-letters/photo_73_2025-01-10_15-25-04.jpg"
+            },
+            // Neon Plex (تابلو نئون پلکسی)
+            {
+                id: 301,
+                title: "تابلو نئون پلکسی - پروژه 1",
+                category: "neon-plex",
+                image: "images/neon-plex/20210821_124330.jpg"
+            },
+            {
+                id: 302,
+                title: "تابلو نئون پلکسی - پروژه 2",
+                category: "neon-plex",
+                image: "images/neon-plex/20211216_140940.jpg"
+            },
+            {
+                id: 303,
+                title: "تابلو نئون پلکسی - پروژه 3",
+                category: "neon-plex",
+                image: "images/neon-plex/IMG-20210627-WA0030.jpg"
+            },
+            {
+                id: 304,
+                title: "تابلو نئون پلکسی - پروژه 4",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_1_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 305,
+                title: "تابلو نئون پلکسی - پروژه 5",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_1_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 306,
+                title: "تابلو نئون پلکسی - پروژه 6",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_1_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 307,
+                title: "تابلو نئون پلکسی - پروژه 7",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_10_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 308,
+                title: "تابلو نئون پلکسی - پروژه 8",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_10_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 309,
+                title: "تابلو نئون پلکسی - پروژه 9",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_10_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 310,
+                title: "تابلو نئون پلکسی - پروژه 10",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_11_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 311,
+                title: "تابلو نئون پلکسی - پروژه 11",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_11_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 312,
+                title: "تابلو نئون پلکسی - پروژه 12",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_11_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 313,
+                title: "تابلو نئون پلکسی - پروژه 13",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_11_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 314,
+                title: "تابلو نئون پلکسی - پروژه 14",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_12_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 315,
+                title: "تابلو نئون پلکسی - پروژه 15",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_12_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 316,
+                title: "تابلو نئون پلکسی - پروژه 16",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_12_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 317,
+                title: "تابلو نئون پلکسی - پروژه 17",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_12_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 318,
+                title: "تابلو نئون پلکسی - پروژه 18",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_13_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 319,
+                title: "تابلو نئون پلکسی - پروژه 19",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_13_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 320,
+                title: "تابلو نئون پلکسی - پروژه 20",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_13_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 321,
+                title: "تابلو نئون پلکسی - پروژه 21",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_14_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 322,
+                title: "تابلو نئون پلکسی - پروژه 22",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_14_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 323,
+                title: "تابلو نئون پلکسی - پروژه 23",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_15_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 324,
+                title: "تابلو نئون پلکسی - پروژه 24",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_15_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 325,
+                title: "تابلو نئون پلکسی - پروژه 25",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_16_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 326,
+                title: "تابلو نئون پلکسی - پروژه 26",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_19_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 327,
+                title: "تابلو نئون پلکسی - پروژه 27",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_2_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 328,
+                title: "تابلو نئون پلکسی - پروژه 28",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_2_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 329,
+                title: "تابلو نئون پلکسی - پروژه 29",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_2_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 330,
+                title: "تابلو نئون پلکسی - پروژه 30",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_20_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 331,
+                title: "تابلو نئون پلکسی - پروژه 31",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_20_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 332,
+                title: "تابلو نئون پلکسی - پروژه 32",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_21_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 333,
+                title: "تابلو نئون پلکسی - پروژه 33",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_21_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 334,
+                title: "تابلو نئون پلکسی - پروژه 34",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_21_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 335,
+                title: "تابلو نئون پلکسی - پروژه 35",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_21_2025-01-10_17-12-29.jpg"
+            },
+            {
+                id: 336,
+                title: "تابلو نئون پلکسی - پروژه 36",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_25_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 337,
+                title: "تابلو نئون پلکسی - پروژه 37",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_26_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 338,
+                title: "تابلو نئون پلکسی - پروژه 38",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_26_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 339,
+                title: "تابلو نئون پلکسی - پروژه 39",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_27_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 340,
+                title: "تابلو نئون پلکسی - پروژه 40",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_28_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 341,
+                title: "تابلو نئون پلکسی - پروژه 41",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_28_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 342,
+                title: "تابلو نئون پلکسی - پروژه 42",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_29_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 343,
+                title: "تابلو نئون پلکسی - پروژه 43",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_3_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 344,
+                title: "تابلو نئون پلکسی - پروژه 44",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_3_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 345,
+                title: "تابلو نئون پلکسی - پروژه 45",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_30_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 346,
+                title: "تابلو نئون پلکسی - پروژه 46",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_34_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 347,
+                title: "تابلو نئون پلکسی - پروژه 47",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_35_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 348,
+                title: "تابلو نئون پلکسی - پروژه 48",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_36_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 349,
+                title: "تابلو نئون پلکسی - پروژه 49",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_38_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 350,
+                title: "تابلو نئون پلکسی - پروژه 50",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_38_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 351,
+                title: "تابلو نئون پلکسی - پروژه 51",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_39_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 352,
+                title: "تابلو نئون پلکسی - پروژه 52",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_4_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 353,
+                title: "تابلو نئون پلکسی - پروژه 53",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_4_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 354,
+                title: "تابلو نئون پلکسی - پروژه 54",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_41_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 355,
+                title: "تابلو نئون پلکسی - پروژه 55",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_42_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 356,
+                title: "تابلو نئون پلکسی - پروژه 56",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_42_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 357,
+                title: "تابلو نئون پلکسی - پروژه 57",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_43_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 358,
+                title: "تابلو نئون پلکسی - پروژه 58",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_44_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 359,
+                title: "تابلو نئون پلکسی - پروژه 59",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_44_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 360,
+                title: "تابلو نئون پلکسی - پروژه 60",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_46_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 361,
+                title: "تابلو نئون پلکسی - پروژه 61",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_47_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 362,
+                title: "تابلو نئون پلکسی - پروژه 62",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_49_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 363,
+                title: "تابلو نئون پلکسی - پروژه 63",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_5_2025-01-10_17-12-08.jpg"
+            },
+            {
+                id: 364,
+                title: "تابلو نئون پلکسی - پروژه 64",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_5_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 365,
+                title: "تابلو نئون پلکسی - پروژه 65",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_5_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 366,
+                title: "تابلو نئون پلکسی - پروژه 66",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_50_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 367,
+                title: "تابلو نئون پلکسی - پروژه 67",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_59_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 368,
+                title: "تابلو نئون پلکسی - پروژه 68",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_6_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 369,
+                title: "تابلو نئون پلکسی - پروژه 69",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_61_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 370,
+                title: "تابلو نئون پلکسی - پروژه 70",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_65_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 371,
+                title: "تابلو نئون پلکسی - پروژه 71",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_66_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 372,
+                title: "تابلو نئون پلکسی - پروژه 72",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_68_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 373,
+                title: "تابلو نئون پلکسی - پروژه 73",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_7_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 374,
+                title: "تابلو نئون پلکسی - پروژه 74",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_72_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 375,
+                title: "تابلو نئون پلکسی - پروژه 75",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_73_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 376,
+                title: "تابلو نئون پلکسی - پروژه 76",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_77_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 377,
+                title: "تابلو نئون پلکسی - پروژه 77",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_8_2025-01-11_00-21-12.jpg"
+            },
+            {
+                id: 378,
+                title: "تابلو نئون پلکسی - پروژه 78",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_85_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 379,
+                title: "تابلو نئون پلکسی - پروژه 79",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_9_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 380,
+                title: "تابلو نئون پلکسی - پروژه 80",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_1_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 381,
+                title: "تابلو نئون پلکسی - پروژه 81",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_2_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 382,
+                title: "تابلو نئون پلکسی - پروژه 82",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_3_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 383,
+                title: "تابلو نئون پلکسی - پروژه 83",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_4_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 384,
+                title: "تابلو نئون پلکسی - پروژه 84",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_12_2025-11-07_18-52-00.jpg"
+            },
+            {
+                id: 385,
+                title: "تابلو نئون پلکسی - پروژه 85",
+                category: "neon-plex",
+                image: "images/neon-plex/photo_23_2025-11-07_18-54-09.jpg"
+            },
+            // Lightbox (انواع لایت باکس و باکس)
+            {
+                id: 401,
+                title: "لایت باکس - پروژه 1",
+                category: "lightbox",
+                image: "images/lightbox/20220806_172429.jpg"
+            },
+            {
+                id: 402,
+                title: "لایت باکس - پروژه 2",
+                category: "lightbox",
+                image: "images/lightbox/20220806_172459.jpg"
+            },
+            {
+                id: 403,
+                title: "لایت باکس - پروژه 3",
+                category: "lightbox",
+                image: "images/lightbox/20220903_173218.jpg"
+            },
+            {
+                id: 404,
+                title: "لایت باکس - پروژه 4",
+                category: "lightbox",
+                image: "images/lightbox/20220915_150623.jpg"
+            },
+            {
+                id: 405,
+                title: "لایت باکس - پروژه 5",
+                category: "lightbox",
+                image: "images/lightbox/20220915_195216.jpg"
+            },
+            {
+                id: 406,
+                title: "لایت باکس - پروژه 6",
+                category: "lightbox",
+                image: "images/lightbox/20220917_153334.jpg"
+            },
+            {
+                id: 407,
+                title: "لایت باکس - پروژه 7",
+                category: "lightbox",
+                image: "images/lightbox/20220917_153350.jpg"
+            },
+            {
+                id: 408,
+                title: "لایت باکس - پروژه 8",
+                category: "lightbox",
+                image: "images/lightbox/20220917_153525.jpg"
+            },
+            {
+                id: 409,
+                title: "لایت باکس - پروژه 9",
+                category: "lightbox",
+                image: "images/lightbox/20220917_153626.jpg"
+            },
+            {
+                id: 410,
+                title: "لایت باکس - پروژه 10",
+                category: "lightbox",
+                image: "images/lightbox/20220917_163948.jpg"
+            },
+            {
+                id: 411,
+                title: "لایت باکس - پروژه 11",
+                category: "lightbox",
+                image: "images/lightbox/20220917_163959.jpg"
+            },
+            {
+                id: 412,
+                title: "لایت باکس - پروژه 12",
+                category: "lightbox",
+                image: "images/lightbox/20220917_164007.jpg"
+            },
+            {
+                id: 413,
+                title: "لایت باکس - پروژه 13",
+                category: "lightbox",
+                image: "images/lightbox/IMG-20210410-WA0008.jpg"
+            },
+            {
+                id: 414,
+                title: "لایت باکس - پروژه 14",
+                category: "lightbox",
+                image: "images/lightbox/IMG-20210512-WA0007.jpg"
+            },
+            {
+                id: 415,
+                title: "لایت باکس - پروژه 15",
+                category: "lightbox",
+                image: "images/lightbox/IMG-20211104-WA0056.jpg"
+            },
+            {
+                id: 416,
+                title: "لایت باکس - پروژه 16",
+                category: "lightbox",
+                image: "images/lightbox/photo_1_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 417,
+                title: "لایت باکس - پروژه 17",
+                category: "lightbox",
+                image: "images/lightbox/photo_12_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 418,
+                title: "لایت باکس - پروژه 18",
+                category: "lightbox",
+                image: "images/lightbox/photo_14_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 419,
+                title: "لایت باکس - پروژه 19",
+                category: "lightbox",
+                image: "images/lightbox/photo_14_2025-01-10_15-26-18 (1).jpg"
+            },
+            {
+                id: 420,
+                title: "لایت باکس - پروژه 20",
+                category: "lightbox",
+                image: "images/lightbox/photo_17_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 421,
+                title: "لایت باکس - پروژه 21",
+                category: "lightbox",
+                image: "images/lightbox/photo_17_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 422,
+                title: "لایت باکس - پروژه 22",
+                category: "lightbox",
+                image: "images/lightbox/photo_2_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 423,
+                title: "لایت باکس - پروژه 23",
+                category: "lightbox",
+                image: "images/lightbox/photo_20_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 424,
+                title: "لایت باکس - پروژه 24",
+                category: "lightbox",
+                image: "images/lightbox/photo_22_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 425,
+                title: "لایت باکس - پروژه 25",
+                category: "lightbox",
+                image: "images/lightbox/photo_23_2025-01-10_15-26-18 (1).jpg"
+            },
+            {
+                id: 426,
+                title: "لایت باکس - پروژه 26",
+                category: "lightbox",
+                image: "images/lightbox/photo_25_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 427,
+                title: "لایت باکس - پروژه 27",
+                category: "lightbox",
+                image: "images/lightbox/photo_3_2025-01-10_15-25-04 (1).jpg"
+            },
+            {
+                id: 428,
+                title: "لایت باکس - پروژه 28",
+                category: "lightbox",
+                image: "images/lightbox/photo_3_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 429,
+                title: "لایت باکس - پروژه 29",
+                category: "lightbox",
+                image: "images/lightbox/photo_31_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 430,
+                title: "لایت باکس - پروژه 30",
+                category: "lightbox",
+                image: "images/lightbox/photo_32_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 431,
+                title: "لایت باکس - پروژه 31",
+                category: "lightbox",
+                image: "images/lightbox/photo_33_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 432,
+                title: "لایت باکس - پروژه 32",
+                category: "lightbox",
+                image: "images/lightbox/photo_34_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 433,
+                title: "لایت باکس - پروژه 33",
+                category: "lightbox",
+                image: "images/lightbox/photo_34_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 434,
+                title: "لایت باکس - پروژه 34",
+                category: "lightbox",
+                image: "images/lightbox/photo_35_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 435,
+                title: "لایت باکس - پروژه 35",
+                category: "lightbox",
+                image: "images/lightbox/photo_36_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 436,
+                title: "لایت باکس - پروژه 36",
+                category: "lightbox",
+                image: "images/lightbox/photo_38_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 437,
+                title: "لایت باکس - پروژه 37",
+                category: "lightbox",
+                image: "images/lightbox/photo_4_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 438,
+                title: "لایت باکس - پروژه 38",
+                category: "lightbox",
+                image: "images/lightbox/photo_43_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 439,
+                title: "لایت باکس - پروژه 39",
+                category: "lightbox",
+                image: "images/lightbox/photo_5_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 440,
+                title: "لایت باکس - پروژه 40",
+                category: "lightbox",
+                image: "images/lightbox/photo_57_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 441,
+                title: "لایت باکس - پروژه 41",
+                category: "lightbox",
+                image: "images/lightbox/photo_59_2025-01-10_15-25-04 (1).jpg"
+            },
+            {
+                id: 442,
+                title: "لایت باکس - پروژه 42",
+                category: "lightbox",
+                image: "images/lightbox/photo_61_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 443,
+                title: "لایت باکس - پروژه 43",
+                category: "lightbox",
+                image: "images/lightbox/photo_67_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 444,
+                title: "لایت باکس - پروژه 44",
+                category: "lightbox",
+                image: "images/lightbox/photo_7_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 445,
+                title: "لایت باکس - پروژه 45",
+                category: "lightbox",
+                image: "images/lightbox/photo_7_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 446,
+                title: "لایت باکس - پروژه 46",
+                category: "lightbox",
+                image: "images/lightbox/photo_70_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 447,
+                title: "لایت باکس - پروژه 47",
+                category: "lightbox",
+                image: "images/lightbox/photo_71_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 448,
+                title: "لایت باکس - پروژه 48",
+                category: "lightbox",
+                image: "images/lightbox/photo_74_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 449,
+                title: "لایت باکس - پروژه 49",
+                category: "lightbox",
+                image: "images/lightbox/photo_75_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 450,
+                title: "لایت باکس - پروژه 50",
+                category: "lightbox",
+                image: "images/lightbox/photo_78_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 451,
+                title: "لایت باکس - پروژه 51",
+                category: "lightbox",
+                image: "images/lightbox/photo_78_2025-01-10_15-27-41 (1).jpg"
+            },
+            {
+                id: 452,
+                title: "لایت باکس - پروژه 52",
+                category: "lightbox",
+                image: "images/lightbox/photo_79_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 453,
+                title: "لایت باکس - پروژه 53",
+                category: "lightbox",
+                image: "images/lightbox/photo_79_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 454,
+                title: "لایت باکس - پروژه 54",
+                category: "lightbox",
+                image: "images/lightbox/photo_8_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 455,
+                title: "لایت باکس - پروژه 55",
+                category: "lightbox",
+                image: "images/lightbox/photo_81_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 456,
+                title: "لایت باکس - پروژه 56",
+                category: "lightbox",
+                image: "images/lightbox/photo_82_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 457,
+                title: "لایت باکس - پروژه 57",
+                category: "lightbox",
+                image: "images/lightbox/photo_83_2025-01-10_15-26-18 (1).jpg"
+            },
+            {
+                id: 458,
+                title: "لایت باکس - پروژه 58",
+                category: "lightbox",
+                image: "images/lightbox/photo_85_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 459,
+                title: "لایت باکس - پروژه 59",
+                category: "lightbox",
+                image: "images/lightbox/photo_87_2025-01-10_15-27-41.jpg"
+            },
+            {
+                id: 460,
+                title: "لایت باکس - پروژه 60",
+                category: "lightbox",
+                image: "images/lightbox/photo_89_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 461,
+                title: "لایت باکس - پروژه 61",
+                category: "lightbox",
+                image: "images/lightbox/photo_89_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 462,
+                title: "لایت باکس - پروژه 62",
+                category: "lightbox",
+                image: "images/lightbox/photo_90_2025-01-10_15-24-28 (1).jpg"
+            },
+            {
+                id: 463,
+                title: "لایت باکس - پروژه 63",
+                category: "lightbox",
+                image: "images/lightbox/photo_93_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 464,
+                title: "لایت باکس - پروژه 64",
+                category: "lightbox",
+                image: "images/lightbox/photo_93_2025-01-10_15-27-41 (1).jpg"
+            },
+            {
+                id: 465,
+                title: "لایت باکس - پروژه 65",
+                category: "lightbox",
+                image: "images/lightbox/20220905_135003.JPG"
+            },
+            {
+                id: 466,
+                title: "لایت باکس - پروژه 66",
+                category: "lightbox",
+                image: "images/lightbox/20220917_152959.JPG"
+            },
+            {
+                id: 467,
+                title: "لایت باکس - پروژه 67",
+                category: "lightbox",
+                image: "images/lightbox/20230916_161933.JPG"
+            },
+            {
+                id: 468,
+                title: "لایت باکس - پروژه 68",
+                category: "lightbox",
+                image: "images/lightbox/20231203_143333.JPG"
+            },
+            {
+                id: 469,
+                title: "لایت باکس - پروژه 69",
+                category: "lightbox",
+                image: "images/lightbox/20231203_145015.JPG"
+            },
+            {
+                id: 470,
+                title: "لایت باکس - پروژه 70",
+                category: "lightbox",
+                image: "images/lightbox/photo_10_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 471,
+                title: "لایت باکس - پروژه 71",
+                category: "lightbox",
+                image: "images/lightbox/photo_3_2025-11-08_18-12-28.jpg"
+            },
+            {
+                id: 472,
+                title: "لایت باکس - پروژه 72",
+                category: "lightbox",
+                image: "images/lightbox/photo_42_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 473,
+                title: "لایت باکس - پروژه 73",
+                category: "lightbox",
+                image: "images/lightbox/photo_5_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 474,
+                title: "لایت باکس - پروژه 74",
+                category: "lightbox",
+                image: "images/lightbox/photo_6_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 475,
+                title: "لایت باکس - پروژه 75",
+                category: "lightbox",
+                image: "images/lightbox/photo_6_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 476,
+                title: "لایت باکس - پروژه 76",
+                category: "lightbox",
+                image: "images/lightbox/photo_7_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 477,
+                title: "لایت باکس - پروژه 77",
+                category: "lightbox",
+                image: "images/lightbox/photo_8_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 478,
+                title: "لایت باکس - پروژه 78",
+                category: "lightbox",
+                image: "images/lightbox/photo_9_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 479,
+                title: "لایت باکس - پروژه 79",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h32m14s663.JPG"
+            },
+            {
+                id: 480,
+                title: "لایت باکس - پروژه 80",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h36m29s061.JPG"
+            },
+            {
+                id: 481,
+                title: "لایت باکس - پروژه 81",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h36m45s097.JPG"
+            },
+            {
+                id: 482,
+                title: "لایت باکس - پروژه 82",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h36m56s192.JPG"
+            },
+            {
+                id: 483,
+                title: "لایت باکس - پروژه 83",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h37m11s549.JPG"
+            },
+            {
+                id: 484,
+                title: "لایت باکس - پروژه 84",
+                category: "lightbox",
+                image: "images/lightbox/vlcsnap-2025-11-08-21h37m32s990.JPG"
+            },
+            // Polygon 3D (سازه های پلیگان 3D)
+            {
+                id: 501,
+                title: "سازه پلیگان 3D - پروژه 1",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_1_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 502,
+                title: "سازه پلیگان 3D - پروژه 2",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_2_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 503,
+                title: "سازه پلیگان 3D - پروژه 3",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_3_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 504,
+                title: "سازه پلیگان 3D - پروژه 4",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_5_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 505,
+                title: "سازه پلیگان 3D - پروژه 5",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_6_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 506,
+                title: "سازه پلیگان 3D - پروژه 6",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_7_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 507,
+                title: "سازه پلیگان 3D - پروژه 7",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_8_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 508,
+                title: "سازه پلیگان 3D - پروژه 8",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_9_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 509,
+                title: "سازه پلیگان 3D - پروژه 9",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_10_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 510,
+                title: "سازه پلیگان 3D - پروژه 10",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_11_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 511,
+                title: "سازه پلیگان 3D - پروژه 11",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_12_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 512,
+                title: "سازه پلیگان 3D - پروژه 12",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_13_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 513,
+                title: "سازه پلیگان 3D - پروژه 13",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_14_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 514,
+                title: "سازه پلیگان 3D - پروژه 14",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_15_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 515,
+                title: "سازه پلیگان 3D - پروژه 15",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_16_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 516,
+                title: "سازه پلیگان 3D - پروژه 16",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_18_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 517,
+                title: "سازه پلیگان 3D - پروژه 17",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_19_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 518,
+                title: "سازه پلیگان 3D - پروژه 18",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_20_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 519,
+                title: "سازه پلیگان 3D - پروژه 19",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_21_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 520,
+                title: "سازه پلیگان 3D - پروژه 20",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_22_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 521,
+                title: "سازه پلیگان 3D - پروژه 21",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_23_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 522,
+                title: "سازه پلیگان 3D - پروژه 22",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_24_2025-11-06_20-53-27.jpg"
+            },
+            {
+                id: 523,
+                title: "سازه پلیگان 3D - پروژه 23",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_25_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 524,
+                title: "سازه پلیگان 3D - پروژه 24",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_26_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 525,
+                title: "سازه پلیگان 3D - پروژه 25",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_27_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 526,
+                title: "سازه پلیگان 3D - پروژه 26",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_28_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 527,
+                title: "سازه پلیگان 3D - پروژه 27",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_29_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 528,
+                title: "سازه پلیگان 3D - پروژه 28",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_30_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 529,
+                title: "سازه پلیگان 3D - پروژه 29",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_31_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 530,
+                title: "سازه پلیگان 3D - پروژه 30",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_32_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 531,
+                title: "سازه پلیگان 3D - پروژه 31",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_33_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 532,
+                title: "سازه پلیگان 3D - پروژه 32",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_34_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 533,
+                title: "سازه پلیگان 3D - پروژه 33",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_35_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 534,
+                title: "سازه پلیگان 3D - پروژه 34",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_36_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 535,
+                title: "سازه پلیگان 3D - پروژه 35",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_37_2025-11-06_20-53-28.jpg"
+            },
+            {
+                id: 536,
+                title: "سازه پلیگان 3D - پروژه 36",
+                category: "polygon-3d",
+                image: "images/polygon-3d/video_2025-11-06_20-55-57 - frame at 0m10s.jpg"
+            },
+            {
+                id: 537,
+                title: "سازه پلیگان 3D - پروژه 37",
+                category: "polygon-3d",
+                image: "images/polygon-3d/video_2025-11-06_20-56-07 - frame at 0m9s.jpg"
+            },
+            {
+                id: 538,
+                title: "سازه پلیگان 3D - پروژه 38",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_1_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 539,
+                title: "سازه پلیگان 3D - پروژه 39",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_3_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 540,
+                title: "سازه پلیگان 3D - پروژه 40",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_4_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 541,
+                title: "سازه پلیگان 3D - پروژه 41",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_5_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 542,
+                title: "سازه پلیگان 3D - پروژه 42",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_6_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 543,
+                title: "سازه پلیگان 3D - پروژه 43",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_7_2025-11-07_18-54-28.jpg"
+            },
+            {
+                id: 544,
+                title: "سازه پلیگان 3D - پروژه 44",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_22_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 545,
+                title: "سازه پلیگان 3D - پروژه 45",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_23_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 546,
+                title: "سازه پلیگان 3D - پروژه 46",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_24_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 547,
+                title: "سازه پلیگان 3D - پروژه 47",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_25_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 548,
+                title: "سازه پلیگان 3D - پروژه 48",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_26_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 549,
+                title: "سازه پلیگان 3D - پروژه 49",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_27_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 550,
+                title: "سازه پلیگان 3D - پروژه 50",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_28_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 551,
+                title: "سازه پلیگان 3D - پروژه 51",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_29_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 552,
+                title: "سازه پلیگان 3D - پروژه 52",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_31_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 553,
+                title: "سازه پلیگان 3D - پروژه 53",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_32_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 554,
+                title: "سازه پلیگان 3D - پروژه 54",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_33_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 555,
+                title: "سازه پلیگان 3D - پروژه 55",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_34_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 556,
+                title: "سازه پلیگان 3D - پروژه 56",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_35_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 557,
+                title: "سازه پلیگان 3D - پروژه 57",
+                category: "polygon-3d",
+                image: "images/polygon-3d/photo_36_2025-11-07_19-05-45.jpg"
+            },
+            // Metal Letters (حروف فلزی)
+            {
+                id: 601,
+                title: "حروف فلزی - پروژه 1",
+                category: "metal-letters",
+                image: "images/metal-letters/20220421_191852.jpg"
+            },
+            {
+                id: 602,
+                title: "حروف فلزی - پروژه 2",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_17_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 603,
+                title: "حروف فلزی - پروژه 3",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_20_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 604,
+                title: "حروف فلزی - پروژه 4",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_32_2025-01-10_15-25-04.jpg"
+            },
+            {
+                id: 605,
+                title: "حروف فلزی - پروژه 5",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_32_2025-01-10_15-27-41 (1).jpg"
+            },
+            {
+                id: 606,
+                title: "حروف فلزی - پروژه 6",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_37_2025-01-10_15-24-28.jpg"
+            },
+            {
+                id: 607,
+                title: "حروف فلزی - پروژه 7",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_53_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 608,
+                title: "حروف فلزی - پروژه 8",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_55_2025-01-11_16-36-50.jpg"
+            },
+            {
+                id: 609,
+                title: "حروف فلزی - پروژه 9",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_68_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 610,
+                title: "حروف فلزی - پروژه 10",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_88_2025-01-10_15-26-18.jpg"
+            },
+            {
+                id: 611,
+                title: "حروف فلزی - پروژه 11",
+                category: "metal-letters",
+                image: "images/metal-letters/rock-metal-letters.jpg"
+            },
+            {
+                id: 612,
+                title: "حروف فلزی - پروژه 12",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_41_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 613,
+                title: "حروف فلزی - پروژه 13",
+                category: "metal-letters",
+                image: "images/metal-letters/photo_44_2025-11-07_19-05-45.jpg"
+            },
+            // Plastic Letters (حروف پلاستیک)
+            {
+                id: 701,
+                title: "حروف پلاستیک - پروژه 1",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_1_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 702,
+                title: "حروف پلاستیک - پروژه 2",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_2_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 703,
+                title: "حروف پلاستیک - پروژه 3",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_3_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 704,
+                title: "حروف پلاستیک - پروژه 4",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_4_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 705,
+                title: "حروف پلاستیک - پروژه 5",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_5_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 706,
+                title: "حروف پلاستیک - پروژه 6",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_6_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 707,
+                title: "حروف پلاستیک - پروژه 7",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_7_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 708,
+                title: "حروف پلاستیک - پروژه 8",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_8_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 709,
+                title: "حروف پلاستیک - پروژه 9",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_9_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 710,
+                title: "حروف پلاستیک - پروژه 10",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_10_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 711,
+                title: "حروف پلاستیک - پروژه 11",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_11_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 712,
+                title: "حروف پلاستیک - پروژه 12",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_12_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 713,
+                title: "حروف پلاستیک - پروژه 13",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_13_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 714,
+                title: "حروف پلاستیک - پروژه 14",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_14_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 715,
+                title: "حروف پلاستیک - پروژه 15",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_15_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 716,
+                title: "حروف پلاستیک - پروژه 16",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_16_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 717,
+                title: "حروف پلاستیک - پروژه 17",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_17_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 718,
+                title: "حروف پلاستیک - پروژه 18",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_18_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 719,
+                title: "حروف پلاستیک - پروژه 19",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_19_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 720,
+                title: "حروف پلاستیک - پروژه 20",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_20_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 721,
+                title: "حروف پلاستیک - پروژه 21",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_21_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 722,
+                title: "حروف پلاستیک - پروژه 22",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_22_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 723,
+                title: "حروف پلاستیک - پروژه 23",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_23_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 724,
+                title: "حروف پلاستیک - پروژه 24",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_24_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 725,
+                title: "حروف پلاستیک - پروژه 25",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_25_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 726,
+                title: "حروف پلاستیک - پروژه 26",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_26_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 727,
+                title: "حروف پلاستیک - پروژه 27",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_27_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 728,
+                title: "حروف پلاستیک - پروژه 28",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_28_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 729,
+                title: "حروف پلاستیک - پروژه 29",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_29_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 730,
+                title: "حروف پلاستیک - پروژه 30",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_30_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 731,
+                title: "حروف پلاستیک - پروژه 31",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_31_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 732,
+                title: "حروف پلاستیک - پروژه 32",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_32_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 733,
+                title: "حروف پلاستیک - پروژه 33",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_33_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 734,
+                title: "حروف پلاستیک - پروژه 34",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_34_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 735,
+                title: "حروف پلاستیک - پروژه 35",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_35_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 736,
+                title: "حروف پلاستیک - پروژه 36",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_36_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 737,
+                title: "حروف پلاستیک - پروژه 37",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_37_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 738,
+                title: "حروف پلاستیک - پروژه 38",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_38_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 739,
+                title: "حروف پلاستیک - پروژه 39",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_39_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 740,
+                title: "حروف پلاستیک - پروژه 40",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_40_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 741,
+                title: "حروف پلاستیک - پروژه 41",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_41_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 742,
+                title: "حروف پلاستیک - پروژه 42",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_42_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 743,
+                title: "حروف پلاستیک - پروژه 43",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_43_2025-11-07_02-04-47.jpg"
+            },
+            {
+                id: 744,
+                title: "حروف پلاستیک - پروژه 44",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_1_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 745,
+                title: "حروف پلاستیک - پروژه 45",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_2_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 746,
+                title: "حروف پلاستیک - پروژه 46",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_3_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 747,
+                title: "حروف پلاستیک - پروژه 47",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_4_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 748,
+                title: "حروف پلاستیک - پروژه 48",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_5_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 749,
+                title: "حروف پلاستیک - پروژه 49",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_6_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 750,
+                title: "حروف پلاستیک - پروژه 50",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_7_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 751,
+                title: "حروف پلاستیک - پروژه 51",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_8_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 752,
+                title: "حروف پلاستیک - پروژه 52",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_9_2025-11-07_02-15-07.jpg"
+            },
+            {
+                id: 753,
+                title: "حروف پلاستیک - پروژه 53",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_2_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 754,
+                title: "حروف پلاستیک - پروژه 54",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_3_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 755,
+                title: "حروف پلاستیک - پروژه 55",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_4_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 756,
+                title: "حروف پلاستیک - پروژه 56",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_4_2025-11-08_18-12-28.jpg"
+            },
+            {
+                id: 757,
+                title: "حروف پلاستیک - پروژه 57",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_13_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 758,
+                title: "حروف پلاستیک - پروژه 58",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_14_2025-11-07_18-54-09.jpg"
+            },
+            {
+                id: 759,
+                title: "حروف پلاستیک - پروژه 59",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_37_2025-11-07_19-05-45.jpg"
+            },
+            {
+                id: 760,
+                title: "حروف پلاستیک - پروژه 60",
+                category: "plastic-letters",
+                image: "images/plastic-letters/photo_38_2025-11-07_19-05-45.jpg"
+            },
+            // Steel Letters (حروف استیل)
+            {
+                id: 202,
+                title: "حروف استیل - پروژه 1",
+                category: "steel-letters",
+                image: "images/steel-letters/photo_1_2025-11-08_18-26-20.jpg"
+            },
+            {
+                id: 203,
+                title: "حروف استیل - پروژه 2",
+                category: "steel-letters",
+                image: "images/steel-letters/photo_2_2025-11-08_18-26-20.jpg"
+            },
+            // LED Signs (تابلوی LED)
+            {
+                id: 205,
+                title: "تابلوی LED - پروژه 1",
+                category: "led",
+                image: "images/led/20240613_204342 - frame at 0m3s.jpg"
+            },
+            {
+                id: 206,
+                title: "تابلوی LED - پروژه 2",
+                category: "led",
+                image: "images/led/IMG_20240608_193214_586.jpg"
+            },
+            // Exhibition Works (کارهای نمایشگاهی)
+            {
+                id: 207,
+                title: "کارهای نمایشگاهی - پروژه 1",
+                category: "exhibition",
+                image: "images/exhibition/20240426_190629.JPG"
+            },
+            {
+                id: 208,
+                title: "کارهای نمایشگاهی - پروژه 2",
+                category: "exhibition",
+                image: "images/exhibition/20240426_193830.JPG"
+            },
+            {
+                id: 209,
+                title: "کارهای نمایشگاهی - پروژه 3",
+                category: "exhibition",
+                image: "images/exhibition/20240426_193917.JPG"
+            },
+            // European Sign (تابلو اروپایی)
+            {
+                id: 801,
+                title: "تابلو اروپایی - پروژه 1",
+                category: "european",
+                image: "images/european/photo_1_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 802,
+                title: "تابلو اروپایی - پروژه 2",
+                category: "european",
+                image: "images/european/photo_2_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 803,
+                title: "تابلو اروپایی - پروژه 3",
+                category: "european",
+                image: "images/european/photo_3_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 804,
+                title: "تابلو اروپایی - پروژه 4",
+                category: "european",
+                image: "images/european/photo_4_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 805,
+                title: "تابلو اروپایی - پروژه 5",
+                category: "european",
+                image: "images/european/photo_5_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 806,
+                title: "تابلو اروپایی - پروژه 6",
+                category: "european",
+                image: "images/european/photo_6_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 807,
+                title: "تابلو اروپایی - پروژه 7",
+                category: "european",
+                image: "images/european/photo_7_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 808,
+                title: "تابلو اروپایی - پروژه 8",
+                category: "european",
+                image: "images/european/photo_8_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 809,
+                title: "تابلو اروپایی - پروژه 9",
+                category: "european",
+                image: "images/european/photo_9_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 810,
+                title: "تابلو اروپایی - پروژه 10",
+                category: "european",
+                image: "images/european/photo_10_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 811,
+                title: "تابلو اروپایی - پروژه 11",
+                category: "european",
+                image: "images/european/photo_11_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 812,
+                title: "تابلو اروپایی - پروژه 12",
+                category: "european",
+                image: "images/european/photo_12_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 813,
+                title: "تابلو اروپایی - پروژه 13",
+                category: "european",
+                image: "images/european/photo_13_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 814,
+                title: "تابلو اروپایی - پروژه 14",
+                category: "european",
+                image: "images/european/photo_14_2025-11-07_02-07-55.jpg"
+            },
+            {
+                id: 815,
+                title: "تابلو اروپایی - پروژه 15",
+                category: "european",
+                image: "images/european/photo_15_2025-11-07_02-07-55.jpg"
+            }
+        ];
+
+        // Category names mapping
+        const categoryNames = {
+            'channel-letters': {
+                title: 'حروف چنلیوم',
+                description: 'نمونه کارهای حروف چنلیوم'
+            },
+            'plastic-letters': {
+                title: 'حروف پلاستیک',
+                description: 'نمونه کارهای حروف پلاستیک'
+            },
+            'steel-letters': {
+                title: 'حروف استیل',
+                description: 'نمونه کارهای حروف استیل'
+            },
+            'metal-letters': {
+                title: 'حروف فلزی',
+                description: 'نمونه کارهای حروف فلزی'
+            },
+            'neon-plex': {
+                title: 'تابلو نئون پلکسی',
+                description: 'نمونه کارهای تابلو نئون پلکسی'
+            },
+            'led': {
+                title: 'تابلوی LED',
+                description: 'نمونه کارهای تابلوی LED'
+            },
+            'lightbox': {
+                title: 'انواع لایت باکس و باکس',
+                description: 'نمونه کارهای لایت باکس و باکس'
+            },
+            'exhibition': {
+                title: 'کارهای نمایشگاهی',
+                description: 'نمونه کارهای نمایشگاهی'
+            },
+            'polygon-3d': {
+                title: 'سازه های پلیگان /پارامتریک/ژئومتریک',
+                description: 'نمونه کارهای سازه های پلیگان /پارامتریک/ژئومتریک'
+            },
+            'european': {
+                title: 'تابلو اروپایی',
+                description: 'نمونه کارهای تابلو اروپایی'
+            },
+            'led-display': {
+                title: 'تلویزیون شهری و تابلو روان',
+                description: 'نمونه کارهای تلویزیون شهری و تابلو روان'
+            },
+            'traffic-signs': {
+                title: 'تابلوهای ترافیکی',
+                description: 'نمونه کارهای تابلوهای ترافیکی'
+            }
+        };
+
+        // Get category from URL parameter
+        function getCategoryFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('category') || 'all';
+        }
+
+        // Display category gallery
+        function displayCategoryGallery() {
+            const category = getCategoryFromURL();
+            const galleryGrid = document.getElementById('categoryGallery');
+            const emptyState = document.getElementById('emptyState');
+            const categoryTitle = document.getElementById('categoryTitle');
+            const categoryDescription = document.getElementById('categoryDescription');
+
+            // Update header
+            if (category === 'all') {
+                categoryTitle.textContent = 'گالری نمونه کارها';
+                categoryDescription.textContent = 'همه نمونه کارهای ما';
+            } else if (categoryNames[category]) {
+                categoryTitle.textContent = categoryNames[category].title;
+                categoryDescription.textContent = categoryNames[category].description;
+            }
+
+            // Filter gallery data
+            console.log('Total galleryData items:', galleryData ? galleryData.length : 0);
+            console.log('Category filter:', category);
+            
+            const filteredItems = category === 'all' 
+                ? galleryData 
+                : galleryData.filter(item => item.category === category);
+
+            console.log('Filtered items count:', filteredItems.length);
+            if (filteredItems.length > 0) {
+                console.log('First filtered item:', filteredItems[0]);
+            }
+
+            // Display items
+            if (filteredItems.length === 0) {
+                console.warn('No items found for category:', category);
+                galleryGrid.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                console.log('Displaying', filteredItems.length, 'items');
+                galleryGrid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                galleryGrid.innerHTML = filteredItems.map((item, index) => `
+                    <div class="gallery-item" data-category="${item.category}" data-index="${index}" data-image="${item.image}" data-title="${item.title}">
+                        <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="console.error('Image failed to load:', this.src)">
+                        <div class="gallery-item-overlay">
+                            <div class="gallery-item-title">${item.title}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Add fade-in animation
+                const items = galleryGrid.querySelectorAll('.gallery-item');
+                items.forEach((item, index) => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        item.style.transition = 'all 0.6s ease';
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+                
+                // Store filtered items for lightbox
+                window.currentGalleryItems = filteredItems;
+                
+                // Add click event listeners to gallery items
+                items.forEach((item, index) => {
+                    item.addEventListener('click', () => {
+                        openLightbox(index, filteredItems);
+                    });
+                });
+            }
+        }
+        
+        // ============================================
+        // LIGHTBOX FUNCTIONALITY
+        // ============================================
+        
+        let currentLightboxIndex = 0;
+        let currentLightboxItems = [];
+        
+        function openLightbox(index, items) {
+            currentLightboxIndex = index;
+            currentLightboxItems = items;
+            
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            
+            if (items.length === 0) return;
+            
+            const item = items[index];
+            
+            // Show lightbox first
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Show loading state
+            lightboxImage.style.opacity = '0';
+            lightboxImage.style.filter = 'blur(5px)';
+            
+            // Update info
+            lightboxTitle.textContent = item.title;
+            lightboxCounter.textContent = `${index + 1} / ${items.length}`;
+            
+            // Load image
+            const img = new Image();
+            img.onload = function() {
+                lightboxImage.src = item.image;
+                lightboxImage.alt = item.title;
+                // Fade in animation
+                setTimeout(() => {
+                    lightboxImage.style.opacity = '1';
+                    lightboxImage.style.filter = 'blur(0)';
+                    lightboxImage.style.transition = 'opacity 0.3s ease, filter 0.3s ease';
+                }, 100);
+            };
+            img.onerror = function() {
+                lightboxImage.src = item.image;
+                lightboxImage.alt = item.title;
+                lightboxImage.style.opacity = '1';
+                lightboxImage.style.filter = 'blur(0)';
+                console.error('Failed to load image:', item.image);
+            };
+            img.src = item.image;
+            
+            // Update navigation buttons visibility
+            updateLightboxNavigation();
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function nextImage() {
+            if (currentLightboxItems.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxItems.length;
+            updateLightboxImage();
+        }
+        
+        function prevImage() {
+            if (currentLightboxItems.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxItems.length) % currentLightboxItems.length;
+            updateLightboxImage();
+        }
+        
+        function updateLightboxImage() {
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            
+            const item = currentLightboxItems[currentLightboxIndex];
+            
+            // Show loading state
+            lightboxImage.style.opacity = '0';
+            lightboxImage.style.filter = 'blur(5px)';
+            
+            // Update info immediately
+            lightboxTitle.textContent = item.title;
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxItems.length}`;
+            
+            // Load new image
+            const img = new Image();
+            img.onload = function() {
+                lightboxImage.src = item.image;
+                lightboxImage.alt = item.title;
+                // Fade in animation
+                setTimeout(() => {
+                    lightboxImage.style.opacity = '1';
+                    lightboxImage.style.filter = 'blur(0)';
+                    lightboxImage.style.transition = 'opacity 0.3s ease, filter 0.3s ease';
+                }, 50);
+            };
+            img.onerror = function() {
+                lightboxImage.style.opacity = '1';
+                lightboxImage.style.filter = 'blur(0)';
+                console.error('Failed to load image:', item.image);
+            };
+            img.src = item.image;
+            
+            updateLightboxNavigation();
+        }
+        
+        function updateLightboxNavigation() {
+            // Navigation buttons are always visible, but we can add visual feedback
+            // if needed for first/last image
+        }
+        
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+        
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (document.documentElement.dir === 'rtl') {
+                    // RTL: swipe right = prev, swipe left = next
+                    if (diff < 0) {
+                        prevImage();
+                    } else {
+                        nextImage();
+                    }
+                } else {
+                    // LTR: swipe right = next, swipe left = prev
+                    if (diff > 0) {
+                        nextImage();
+                    } else {
+                        prevImage();
+                    }
+                }
+            }
+        }
+        
+        // Initialize Lightbox event listeners
+        function initLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            const lightboxContent = lightbox ? lightbox.querySelector('.lightbox-content') : null;
+            
+            if (!lightbox) return;
+            
+            if (lightboxClose) {
+                lightboxClose.addEventListener('click', closeLightbox);
+            }
+            
+            if (lightboxPrev) {
+                lightboxPrev.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    prevImage();
+                });
+            }
+            
+            if (lightboxNext) {
+                lightboxNext.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    nextImage();
+                });
+            }
+            
+            // Close lightbox when clicking on background
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+            
+            // Touch events for swipe navigation
+            if (lightboxContent) {
+                lightboxContent.addEventListener('touchstart', handleTouchStart, { passive: true });
+                lightboxContent.addEventListener('touchend', handleTouchEnd, { passive: true });
+            }
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowRight':
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        if (document.documentElement.dir === 'rtl') {
+                            // RTL: ArrowRight = prev, ArrowLeft = next
+                            if (e.key === 'ArrowRight') {
+                                prevImage();
+                            } else {
+                                nextImage();
+                            }
+                        } else {
+                            // LTR: ArrowRight = next, ArrowLeft = prev
+                            if (e.key === 'ArrowRight') {
+                                nextImage();
+                            } else {
+                                prevImage();
+                            }
+                        }
+                        break;
+                }
+            });
+        }
+        
+        // Initialize lightbox when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLightbox);
+        } else {
+            initLightbox();
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            if (hamburger) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        }));
+
+        // Initialize page - wait for both DOM and script.js to load
+        function initGallery() {
+            if (typeof galleryData !== 'undefined' && galleryData.length > 0) {
+                displayCategoryGallery();
+            } else {
+                // Try again after a short delay
+                setTimeout(initGallery, 100);
+            }
+        }
+
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(initGallery, 200);
+            });
+        } else {
+            setTimeout(initGallery, 200);
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
